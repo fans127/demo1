@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>像素格斗 - 双人对战</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="menu-screen">
+            <h1 class="pixel-title">⚔️ 像素格斗 ⚔️</h1>
+            <div class="menu-buttons">
+                <button id="btn-normal" class="menu-btn">🎮 普通对战</button>
+                <button id="btn-items" class="menu-btn">🎁 道具赛模式</button>
+            </div>
+            <div class="controls-info">
+                <div class="player-controls">
+                    <h3>🔴 玩家1</h3>
+                    <p>移动: A/D | 跳跃: W</p>
+                    <p>攻击: F | 格挡: G</p>
+                    <p>技能: 1/2/3</p>
+                </div>
+                <div class="player-controls">
+                    <h3>🔵 玩家2</h3>
+                    <p>移动: ←/→ | 跳跃: ↑</p>
+                    <p>攻击: L | 格挡: K</p>
+                    <p>技能: 7/8/9</p>
+                </div>
+            </div>
+        </div>
+        <canvas id="game-canvas" width="800" height="450"></canvas>
+        <div id="game-ui" style="display:none;">
+            <div id="hud">
+                <div class="player-hud" id="p1-hud">
+                    <div class="player-name">P1 武士</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="p1-health"></div>
+                    </div>
+                    <div class="skill-icons">
+                        <div class="skill-icon" id="p1-skill1">🔥<span class="cd-overlay"></span></div>
+                        <div class="skill-icon" id="p1-skill2">❄️<span class="cd-overlay"></span></div>
+                        <div class="skill-icon" id="p1-skill3">⚡<span class="cd-overlay"></span></div>
+                    </div>
+                </div>
+                <div id="round-info">
+                    <span id="timer">60</span>
+                    <span id="round-text">ROUND 1</span>
+                </div>
+                <div class="player-hud" id="p2-hud">
+                    <div class="player-name">P2 忍者</div>
+                    <div class="health-bar">
+                        <div class="health-fill" id="p2-health"></div>
+                    </div>
+                    <div class="skill-icons">
+                        <div class="skill-icon" id="p2-skill1">🔥<span class="cd-overlay"></span></div>
+                        <div class="skill-icon" id="p2-skill2">❄️<span class="cd-overlay"></span></div>
+                        <div class="skill-icon" id="p2-skill3">⚡<span class="cd-overlay"></span></div>
+                    </div>
+                </div>
+            </div>
+            <div id="message-overlay" style="display:none;"></div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>

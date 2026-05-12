@@ -1,0 +1,224 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #1a1a2e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Courier New', monospace;
+    overflow: hidden;
+}
+
+#game-container {
+    position: relative;
+    width: 800px;
+    height: 450px;
+    border: 4px solid #e94560;
+    box-shadow: 0 0 30px rgba(233, 69, 96, 0.5);
+    image-rendering: pixelated;
+}
+
+#game-canvas {
+    display: block;
+    background: #16213e;
+    image-rendering: pixelated;
+}
+
+/* Menu Screen */
+#menu-screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #0f3460 0%, #1a1a2e 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.pixel-title {
+    color: #e94560;
+    font-size: 36px;
+    text-shadow: 3px 3px 0 #533483;
+    margin-bottom: 30px;
+    animation: titlePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.menu-buttons {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.menu-btn {
+    background: #533483;
+    color: #fff;
+    border: 3px solid #e94560;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-family: 'Courier New', monospace;
+    cursor: pointer;
+    transition: all 0.2s;
+    image-rendering: pixelated;
+}
+
+.menu-btn:hover {
+    background: #e94560;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(233, 69, 96, 0.7);
+}
+
+.controls-info {
+    display: flex;
+    gap: 40px;
+    color: #ccc;
+    font-size: 12px;
+}
+
+.player-controls {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+    border: 2px solid #533483;
+}
+
+.player-controls h3 {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.player-controls p {
+    margin: 4px 0;
+}
+
+/* Game UI */
+#game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#hud {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 10px 15px;
+}
+
+.player-hud {
+    width: 250px;
+}
+
+.player-name {
+    color: #fff;
+    font-size: 12px;
+    margin-bottom: 4px;
+    text-shadow: 1px 1px 0 #000;
+}
+
+.health-bar {
+    width: 100%;
+    height: 20px;
+    background: #333;
+    border: 2px solid #555;
+    position: relative;
+    overflow: hidden;
+}
+
+.health-fill {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #4eff4e 0%, #2ecc40 100%);
+    transition: width 0.3s ease;
+}
+
+.health-fill.low {
+    background: linear-gradient(180deg, #ff4e4e 0%, #cc2e2e 100%);
+}
+
+.health-fill.medium {
+    background: linear-gradient(180deg, #ffcc00 0%, #cc9900 100%);
+}
+
+.skill-icons {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.skill-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(0,0,0,0.6);
+    border: 2px solid #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+.skill-icon .cd-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: rgba(0,0,0,0.7);
+    transition: height 0.1s linear;
+}
+
+.skill-icon.ready {
+    border-color: #4eff4e;
+    box-shadow: 0 0 5px rgba(78, 255, 78, 0.5);
+}
+
+#round-info {
+    text-align: center;
+    color: #fff;
+}
+
+#timer {
+    display: block;
+    font-size: 28px;
+    color: #ffcc00;
+    text-shadow: 2px 2px 0 #000;
+}
+
+#round-text {
+    font-size: 12px;
+    color: #aaa;
+}
+
+#message-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-size: 48px;
+    text-shadow: 3px 3px 0 #000;
+    animation: messageIn 0.5s ease;
+    z-index: 50;
+}
+
+@keyframes messageIn {
+    from { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+    to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
